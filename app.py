@@ -52,6 +52,7 @@ def login():
         conn.close()
 
         if user and check_password_hash(user["password"], password):
+            session.clear()
             session["user_id"] = user["id"]
             session["user_name"] = user["name"]
             return redirect(url_for("dashboard"))
@@ -62,6 +63,72 @@ def login():
         )
 
     return render_template("login.html")
+
+# ---------------------------------
+# ADMIN LOGIN
+# ---------------------------------
+
+@app.route("/admin-login", methods=["GET", "POST"])
+def admin_login():
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        admin_username = os.getenv("ADMIN_USERNAME")
+        admin_password = os.getenv("ADMIN_PASSWORD")
+
+        if (
+            admin_username
+            and admin_password
+            and username == admin_username
+            and password == admin_password
+        ):
+            session.clear()
+            session["is_admin"] = True
+            return redirect(url_for("admin_dashboard"))
+
+        return render_template(
+            "admin_login.html",
+            error="Invalid Admin Username or Password."
+        )
+
+    return render_template("admin_login.html")
+
+
+# ---------------------------------
+# ADMIN DASHBOARD
+# ---------------------------------
+
+@app.route("/admin")
+def admin_dashboard():
+
+    if session.get("is_admin") is not True:
+        return redirect(url_for("admin_login"))
+
+    conn = get_db_connection()
+
+    users = conn.execute(
+        "SELECT id, name, email, mobile FROM users ORDER BY id DESC"
+    ).fetchall()
+
+    conn.close()
+
+    return render_template(
+        "admin_dashboard.html",
+        users=users
+    )
+
+
+# ---------------------------------
+# ADMIN LOGOUT
+# ---------------------------------
+
+@app.route("/admin-logout")
+def admin_logout():
+    session.clear()
+    return redirect(url_for("admin_login"))
+
 
 
 # ---------------------------------
