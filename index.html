@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchemeMitra AI | Home</title>
+    <link rel="stylesheet" href="../static/style.css">
+
+    <style>
+        .language-select {
+            padding: 9px 12px;
+            border: 1px solid #d5dce8;
+            border-radius: 8px;
+            background: white;
+            color: #263b60;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .language-select:focus {
+            border-color: #2563eb;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .nav-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        SchemeMitra <span>AI</span>
+    </a>
+
+    <nav>
+        <a href="index.html" data-i18n="home">Home</a>
+        <a href="#about" data-i18n="about">About</a>
+        <a href="#features" data-i18n="features">Features</a>
+        <a href="#contact" data-i18n="contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+
+        <!-- Language Selector -->
+        <select class="language-select"
+                id="languageSelect"
+                onchange="changeLanguage(this.value)"
+                aria-label="Select Language">
+
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिंदी</option>
+
+        </select>
+
+        <a href="login.html" class="btn btn-outline" data-i18n="login">
+            Login
+        </a>
+
+        <a href="register.html" class="btn btn-primary" data-i18n="register">
+            Register
+        </a>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="eyebrow" data-i18n="eyebrow">
+            YOUR DIGITAL GOVERNMENT SCHEME ASSISTANT
+        </span>
+
+        <h1 data-i18n="heroTitle">
+            Find the Right Government Scheme for <span>You.</span>
+        </h1>
+
+        <p data-i18n="heroDescription">
+            Discover government schemes, check your eligibility
+            and understand Government Resolutions in your preferred language.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="register.html" class="btn btn-primary" data-i18n="getStarted">
+                Get Started →
+            </a>
+
+            <a href="#about" class="btn btn-outline" data-i18n="learnMore">
+                Learn More
+            </a>
+
+        </div>
+
+        <div class="trust-line" data-i18n="trust">
+            Simple • Smart • Accessible • Multilingual
+        </div>
+
+    </div>
+
+
+    <div class="hero-art">
+
+        <div class="art-circle"></div>
+
+        <div class="art-card art-card-one">
+            <div class="art-icon">🎓</div>
+            <strong data-i18n="education">Education Support</strong>
+            <small data-i18n="scholarship">Scholarship schemes</small>
+        </div>
+
+        <div class="art-card art-card-two">
+            <div class="art-icon">🌾</div>
+            <strong data-i18n="farmer">Farmer Welfare</strong>
+            <small data-i18n="benefits">Government benefits</small>
+        </div>
+
+        <div class="art-card art-card-three">
+            <div class="art-icon">👩‍👧</div>
+            <strong data-i18n="women">Women Empowerment</strong>
+            <small data-i18n="welfare">Welfare schemes</small>
+        </div>
+
+        <div class="main-illustration">🇮🇳</div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <span class="eyebrow" data-i18n="aboutPlatform">
+        ABOUT OUR PLATFORM
+    </span>
+
+    <h2 data-i18n="aboutTitle">
+        Government Schemes Made Easier
+    </h2>
+
+    <p data-i18n="aboutDescription">
+        SchemeMitra AI helps citizens discover suitable government schemes
+        based on their personal information and understand eligibility
+        conditions in simple language.
+    </p>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+
+    <span class="eyebrow" data-i18n="offer">
+        WHAT WE OFFER
+    </span>
+
+    <h2 data-i18n="featureTitle">
+        Explore Our Features
+    </h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3 data-i18n="recommendation">Scheme Recommendation</h3>
+            <p data-i18n="recommendationDesc">
+                Discover schemes based on your profile.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3 data-i18n="eligibility">Eligibility Checker</h3>
+            <p data-i18n="eligibilityDesc">
+                Understand whether you meet scheme conditions.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3 data-i18n="grReader">AI GR Reader</h3>
+            <p data-i18n="grReaderDesc">
+                Understand Government Resolution documents.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3 data-i18n="grComparison">GR Comparison</h3>
+            <p data-i18n="grComparisonDesc">
+                Compare old and new Government Resolutions.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3 data-i18n="gapAnalyzer">Eligibility Gap Analyzer</h3>
+            <p data-i18n="gapAnalyzerDesc">
+                Identify missing eligibility information.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3 data-i18n="assistant">AI Assistant</h3>
+            <p data-i18n="assistantDesc">
+                Ask questions and get simple explanations.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LANGUAGE SECTION -->
+<section class="language-section">
+
+    <h2 data-i18n="languageTitle">
+        Your Language, Your Convenience
+    </h2>
+
+    <p data-i18n="languageDescription">
+        Designed for access in English, Marathi and Hindi.
+    </p>
+
+    <div class="language-pills">
+
+        <span onclick="changeLanguage('en')">English</span>
+        <span onclick="changeLanguage('mr')">मराठी</span>
+        <span onclick="changeLanguage('hi')">हिंदी</span>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <h3>SchemeMitra AI</h3>
+
+    <p data-i18n="footerDescription">
+        Making Government Schemes Easier to Understand.
+    </p>
+
+    <small data-i18n="copyright">
+        © 2026 SchemeMitra AI. All rights reserved.
+    </small>
+
+</footer>
+
+
+<script>
+
+// TRANSLATIONS
+
+const translations = {
+
+    en: {
+        home: "Home",
+        about: "About",
+        features: "Features",
+        contact: "Contact",
+        login: "Login",
+        register: "Register",
+
+        eyebrow: "YOUR DIGITAL GOVERNMENT SCHEME ASSISTANT",
+        heroTitle: "Find the Right Government Scheme for You.",
+        heroDescription: "Discover government schemes, check your eligibility and understand Government Resolutions in your preferred language.",
+        getStarted: "Get Started →",
+        learnMore: "Learn More",
+        trust: "Simple • Smart • Accessible • Multilingual",
+
+        education: "Education Support",
+        scholarship: "Scholarship schemes",
+        farmer: "Farmer Welfare",
+        benefits: "Government benefits",
+        women: "Women Empowerment",
+        welfare: "Welfare schemes",
+
+        aboutPlatform: "ABOUT OUR PLATFORM",
+        aboutTitle: "Government Schemes Made Easier",
+        aboutDescription: "SchemeMitra AI helps citizens discover suitable government schemes based on their personal information and understand eligibility conditions in simple language.",
+
+        offer: "WHAT WE OFFER",
+        featureTitle: "Explore Our Features",
+
+        recommendation: "Scheme Recommendation",
+        recommendationDesc: "Discover schemes based on your profile.",
+
+        eligibility: "Eligibility Checker",
+        eligibilityDesc: "Understand whether you meet scheme conditions.",
+
+        grReader: "AI GR Reader",
+        grReaderDesc: "Understand Government Resolution documents.",
+
+        grComparison: "GR Comparison",
+        grComparisonDesc: "Compare old and new Government Resolutions.",
+
+        gapAnalyzer: "Eligibility Gap Analyzer",
+        gapAnalyzerDesc: "Identify missing eligibility information.",
+
+        assistant: "AI Assistant",
+        assistantDesc: "Ask questions and get simple explanations.",
+
+        languageTitle: "Your Language, Your Convenience",
+        languageDescription: "Designed for access in English, Marathi and Hindi.",
+
+        footerDescription: "Making Government Schemes Easier to Understand.",
+        copyright: "© 2026 SchemeMitra AI. All rights reserved."
+    },
+
+
+    mr: {
+        home: "मुख्यपृष्ठ",
+        about: "आमच्याबद्दल",
+        features: "वैशिष्ट्ये",
+        contact: "संपर्क",
+        login: "लॉगिन",
+        register: "नोंदणी करा",
+
+        eyebrow: "तुमचा डिजिटल सरकारी योजना सहाय्यक",
+        heroTitle: "तुमच्यासाठी योग्य सरकारी योजना शोधा.",
+        heroDescription: "सरकारी योजना शोधा, तुमची पात्रता तपासा आणि शासन निर्णय तुमच्या आवडत्या भाषेत समजून घ्या.",
+        getStarted: "सुरू करा →",
+        learnMore: "अधिक जाणून घ्या",
+        trust: "सोपे • स्मार्ट • सुलभ • बहुभाषिक",
+
+        education: "शिक्षणासाठी मदत",
+        scholarship: "शिष्यवृत्ती योजना",
+        farmer: "शेतकरी कल्याण",
+        benefits: "सरकारी लाभ",
+        women: "महिला सक्षमीकरण",
+        welfare: "कल्याणकारी योजना",
+
+        aboutPlatform: "आमच्या प्लॅटफॉर्मबद्दल",
+        aboutTitle: "सरकारी योजना आता अधिक सोप्या",
+        aboutDescription: "SchemeMitra AI नागरिकांना त्यांच्या वैयक्तिक माहितीनुसार योग्य सरकारी योजना शोधण्यास आणि पात्रतेच्या अटी सोप्या भाषेत समजून घेण्यास मदत करते.",
+
+        offer: "आमच्या सुविधा",
+        featureTitle: "आमची वैशिष्ट्ये पाहा",
+
+        recommendation: "योजना शिफारस",
+        recommendationDesc: "तुमच्या प्रोफाइलनुसार योजना शोधा.",
+
+        eligibility: "पात्रता तपासणी",
+        eligibilityDesc: "तुम्ही योजनेच्या अटी पूर्ण करता का ते समजून घ्या.",
+
+        grReader: "AI शासन निर्णय वाचक",
+        grReaderDesc: "शासन निर्णयाची कागदपत्रे समजून घ्या.",
+
+        grComparison: "शासन निर्णय तुलना",
+        grComparisonDesc: "जुने आणि नवीन शासन निर्णय यांची तुलना करा.",
+
+        gapAnalyzer: "पात्रता त्रुटी विश्लेषक",
+        gapAnalyzerDesc: "पात्रतेसाठी आवश्यक असलेली अपूर्ण माहिती शोधा.",
+
+        assistant: "AI सहाय्यक",
+        assistantDesc: "प्रश्न विचारा आणि सोप्या भाषेत उत्तरे मिळवा.",
+
+        languageTitle: "तुमची भाषा, तुमची सोय",
+        languageDescription: "इंग्रजी, मराठी आणि हिंदी भाषांमध्ये उपलब्ध.",
+
+        footerDescription: "सरकारी योजना समजून घेणे आता अधिक सोपे.",
+        copyright: "© 2026 SchemeMitra AI. सर्व हक्क राखीव."
+    },
+
+
+    hi: {
+        home: "होम",
+        about: "हमारे बारे में",
+        features: "विशेषताएं",
+        contact: "संपर्क",
+        login: "लॉगिन",
+        register: "रजिस्टर करें",
+
+        eyebrow: "आपका डिजिटल सरकारी योजना सहायक",
+        heroTitle: "अपने लिए सही सरकारी योजना खोजें।",
+        heroDescription: "सरकारी योजनाएं खोजें, अपनी पात्रता जांचें और सरकारी प्रस्तावों को अपनी पसंदीदा भाषा में समझें।",
+        getStarted: "शुरू करें →",
+        learnMore: "और जानें",
+        trust: "सरल • स्मार्ट • सुलभ • बहुभाषी",
+
+        education: "शिक्षा सहायता",
+        scholarship: "छात्रवृत्ति योजनाएं",
+        farmer: "किसान कल्याण",
+        benefits: "सरकारी लाभ",
+        women: "महिला सशक्तिकरण",
+        welfare: "कल्याणकारी योजनाएं",
+
+        aboutPlatform: "हमारे प्लेटफॉर्म के बारे में",
+        aboutTitle: "सरकारी योजनाएं अब और आसान",
+        aboutDescription: "SchemeMitra AI नागरिकों को उनकी व्यक्तिगत जानकारी के आधार पर उपयुक्त सरकारी योजनाएं खोजने और पात्रता की शर्तों को सरल भाषा में समझने में मदद करता है।",
+
+        offer: "हमारी सुविधाएं",
+        featureTitle: "हमारी विशेषताएं देखें",
+
+        recommendation: "योजना सुझाव",
+        recommendationDesc: "अपनी प्रोफाइल के आधार पर योजनाएं खोजें।",
+
+        eligibility: "पात्रता जांच",
+        eligibilityDesc: "जानें कि आप योजना की शर्तें पूरी करते हैं या नहीं।",
+
+        grReader: "AI GR रीडर",
+        grReaderDesc: "सरकारी प्रस्ताव के दस्तावेजों को समझें।",
+
+        grComparison: "GR तुलना",
+        grComparisonDesc: "पुराने और नए सरकारी प्रस्तावों की तुलना करें।",
+
+        gapAnalyzer: "पात्रता अंतर विश्लेषक",
+        gapAnalyzerDesc: "पात्रता से जुड़ी अधूरी जानकारी पहचानें।",
+
+        assistant: "AI सहायक",
+        assistantDesc: "प्रश्न पूछें और सरल भाषा में उत्तर पाएं।",
+
+        languageTitle: "आपकी भाषा, आपकी सुविधा",
+        languageDescription: "अंग्रेजी, मराठी और हिंदी में उपलब्ध।",
+
+        footerDescription: "सरकारी योजनाओं को समझना अब और आसान।",
+        copyright: "© 2026 SchemeMitra AI. सर्वाधिकार सुरक्षित।"
+    }
+
+};
+
+
+// CHANGE LANGUAGE FUNCTION
+
+function changeLanguage(lang) {
+
+    if (!translations[lang]) {
+        lang = "en";
+    }
+
+    // Change all translated text
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (translations[lang][key]) {
+            element.textContent = translations[lang][key];
+        }
+
+    });
+
+    // Update HTML language
+    document.documentElement.lang = lang;
+
+    // Update dropdown selection
+    document.getElementById("languageSelect").value = lang;
+
+    // Save selected language
+    localStorage.setItem("schemeMitraLanguage", lang);
+
+}
+
+
+// LOAD SAVED LANGUAGE WHEN PAGE OPENS
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const savedLanguage =
+        localStorage.getItem("schemeMitraLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>

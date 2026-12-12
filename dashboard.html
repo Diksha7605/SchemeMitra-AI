@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Dashboard | SchemeMitra AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #243247;
+}
+
+/* Navbar */
+.navbar {
+    background: white;
+    padding: 17px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    color: #173d79;
+}
+
+.logo span {
+    color: #2386db;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #45546b;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #1976d2;
+}
+
+
+/* NAV RIGHT - LANGUAGE, PROFILE, LOGOUT */
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: 22px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 20px;
+}
+
+@media(max-width: 1050px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-right {
+        justify-content: center;
+    }
+}
+
+.language-select {
+    padding: 9px 12px;
+    border: 1px solid #d5dfeb;
+    border-radius: 7px;
+    color: #34445b;
+    background: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.profile-btn {
+    background: #1976d2;
+    border: 1px solid #1976d2;
+    color: white;
+    padding: 9px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.profile-btn:hover {
+    background: #173d79;
+}
+
+.logout-btn {
+    background: white;
+    border: 1px solid #1976d2;
+    color: #1976d2;
+    padding: 9px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.logout-btn:hover {
+    background: #1976d2;
+    color: white;
+}
+
+/* Main Container */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(120deg, #173d79, #1976d2);
+    color: white;
+    padding: 35px 40px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 25px rgba(25,118,210,.15);
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #c9e3ff;
+}
+
+.welcome-banner h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.welcome-banner h1 span {
+    color: #bce0ff;
+}
+
+.welcome-banner p {
+    color: #e0edff;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.welcome-icon {
+    font-size: 65px;
+}
+
+/* Quick Information */
+.quick-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.info-card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e3eaf4;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+    background: #eaf3ff;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.info-card h3 {
+    color: #173d79;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.info-card p {
+    font-size: 12px;
+    color: #718096;
+}
+
+/* Section Heading */
+.section-heading {
+    color: #173d79;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    text-decoration: none;
+    background: white;
+    padding: 25px;
+    border: 1px solid #e3eaf4;
+    border-radius: 12px;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(25,118,210,.10);
+    border-color: #b8d7f8;
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #eaf3ff;
+    font-size: 25px;
+    margin-bottom: 17px;
+}
+
+.dashboard-card h3 {
+    color: #173d79;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.dashboard-card p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.dashboard-card span {
+    color: #1976d2;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 17px;
+}
+
+/* Footer */
+footer {
+    background: #173d79;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 65px;
+}
+
+footer p {
+    color: #d3e1f4;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* Responsive */
+@media(max-width: 1050px) {
+    .navbar {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .nav-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .welcome-banner {
+        padding: 27px 22px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 23px;
+    }
+
+    .welcome-icon {
+        font-size: 42px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.recommendation-section {
+    margin: 40px 0;
+}
+
+.recommendation-section h2 {
+    color: #173b75;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.recommendation-section > p {
+    color: #718096;
+    margin-bottom: 22px;
+}
+
+.recommendation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.recommendation-card,
+.recommendation-empty {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #e5edf7;
+    box-shadow: 0 5px 18px rgba(31,64,110,0.07);
+}
+
+.recommendation-card h3 {
+    color: #1769c2;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.recommendation-card p {
+    color: #526078;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.recommendation-card span {
+    display: inline-block;
+    background: #eaf3ff;
+    color: #1769c2;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.recommendation-card .recommendation-note {
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.recommendation-card a,
+.recommendation-empty a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #1769c2;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.recommendation-card a:hover,
+.recommendation-empty a:hover {
+    text-decoration: underline;
+}
+
+.recommendation-empty p {
+    color: #526078;
+    line-height: 1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="dashboard.html" class="logo">
+        SchemeMitra <span>AI</span>
+    </a>
+
+    <nav>
+        <a href="dashboard.html" class="active" data-i18n="dashboard">Dashboard</a>
+        <a href="schemes.html" data-i18n="schemes">Schemes</a>
+        <a href="eligibility.html" data-i18n="eligibility">Eligibility</a>
+        <a href="gr_reader.html" data-i18n="reader">GR Reader</a>
+        <a href="comparison.html" data-i18n="comparison">GR Comparison</a>
+        <a href="gap_analyzer.html" data-i18n="gapAnalyzer">Gap Analyzer</a>
+    </nav>
+
+    <div class="nav-right">
+
+        <select class="language-select" id="languageSelect" onchange="changeLanguage()">
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिंदी</option>
+        </select>
+
+        <a href="profile.html" class="profile-btn" data-i18n="profile">My Profile</a>
+
+        <button class="logout-btn" onclick="logout()" data-i18n="logout">
+            Logout ↗
+        </button>
+
+    </div>
+
+</header>
+
+<main class="dashboard-container">
+
+    <section class="welcome-banner">
+
+        <div>
+            <span class="eyebrow" data-i18n="portal">CITIZEN PORTAL</span>
+
+            <h1>
+                <span data-i18n="welcome">Welcome,</span>
+                <span id="dashboardName">User</span>!
+            </h1>
+
+            <p data-i18n="welcomeText">
+                Explore government schemes and discover benefits suitable for your profile.
+            </p>
+        </div>
+
+        <div class="welcome-icon">🇮🇳</div>
+
+    </section>
+
+    <section class="quick-info">
+
+        <div class="info-card">
+            <div class="info-icon">🔍</div>
+            <div>
+                <h3 data-i18n="explore">Explore Schemes</h3>
+                <p data-i18n="exploreText">Discover government benefits</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">✅</div>
+            <div>
+                <h3 data-i18n="check">Check Eligibility</h3>
+                <p data-i18n="checkText">Review scheme requirements</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">🤖</div>
+            <div>
+                <h3 data-i18n="assistance">AI Assistance</h3>
+                <p data-i18n="assistanceText">Understand GR information</p>
+            </div>
+        </div>
+
+    </section>
+
+    <h2 class="section-heading" data-i18n="yourDashboard">Your Dashboard</h2>
+
+    <p class="section-description" data-i18n="description">
+        Choose a service to get started.
+    </p>
+
+    <section class="dashboard-grid">
+
+        <a href="profile.html" class="dashboard-card">
+            <div class="feature-icon">👤</div>
+            <h3 data-i18n="myProfile">My Profile</h3>
+            <p data-i18n="profileText">Enter or update your personal information.</p>
+            <span data-i18n="openProfile">Open Profile →</span>
+        </a>
+
+        <a href="schemes.html" class="dashboard-card">
+            <div class="feature-icon">🔍</div>
+            <h3 data-i18n="findSchemes">Find Government Schemes</h3>
+            <p data-i18n="findText">Explore government schemes and available benefits.</p>
+            <span data-i18n="exploreSchemes">Explore Schemes →</span>
+        </a>
+
+        <a href="eligibility.html" class="dashboard-card">
+            <div class="feature-icon">✅</div>
+            <h3 data-i18n="eligibilityChecker">Eligibility Checker</h3>
+            <p data-i18n="eligibilityText">Enter your details to review scheme eligibility.</p>
+            <span data-i18n="checkEligibility">Check Eligibility →</span>
+        </a>
+
+        <a href="gr_reader.html" class="dashboard-card">
+            <div class="feature-icon">📄</div>
+            <h3 data-i18n="grReader">AI GR Reader</h3>
+            <p data-i18n="grText">Upload Government Resolution PDF documents.</p>
+            <span data-i18n="readGR">Read GR →</span>
+        </a>
+
+        <a href="comparison.html" class="dashboard-card">
+            <div class="feature-icon">🔄</div>
+            <h3 data-i18n="grComparison">GR Comparison</h3>
+            <p data-i18n="comparisonText">Compare old and new Government Resolution documents.</p>
+            <span data-i18n="compareGR">Compare GR →</span>
+        </a>
+
+        <a href="gap_analyzer.html" class="dashboard-card">
+            <div class="feature-icon">📋</div>
+            <h3 data-i18n="gapAnalyzer">Gap Analyzer</h3>
+            <p data-i18n="gapText">Identify missing eligibility information and requirements.</p>
+            <span data-i18n="analyzeGaps">Analyze Gaps →</span>
+        </a>
+
+    </section>
+
+<section class="recommendation-section">
+    <h2>Recommended Schemes For You</h2>
+    <p>Suggestions based on your profile information.</p>
+
+    {% if not profile %}
+        <div class="recommendation-empty">
+            <p>Please complete your profile to get personalized scheme recommendations.</p>
+            <a href="/profile.html">Complete Your Profile →</a>
+        </div>
+
+    {% elif recommended_schemes %}
+        <div class="recommendation-grid">
+            {% for scheme in recommended_schemes %}
+            <div class="recommendation-card">
+                <h3>{{ scheme['name'] }}</h3>
+                <p>{{ scheme['description'] }}</p>
+                <span>Category: {{ scheme['category'] }}</span>
+                <p class="recommendation-note">
+                    Suggested based on your profile. Check the official eligibility rules before applying.
+                </p>
+                <a href="/schemes.html">View Scheme Details →</a>
+            </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="recommendation-empty">
+            <p>No matching recommendations found yet. Explore all available schemes.</p>
+            <a href="/schemes.html">Explore All Schemes →</a>
+        </div>
+    {% endif %}
+</section>
+
+
+</main>
+
+<footer>
+    <h3>SchemeMitra AI</h3>
+    <p data-i18n="footerText">Find the Right Scheme, Get the Right Benefits.</p>
+</footer>
+
+<script>
+
+     const userName = {{ name | tojson }};
+
+    const nameElement = document.getElementById("dashboardName");
+
+    if (nameElement) {
+        nameElement.textContent = userName;
+    }
+</script>
+
+<script>
+// Language Translations
+const translations = {
+
+en: {
+dashboard:"Dashboard", schemes:"Schemes", eligibility:"Eligibility",
+reader:"GR Reader", comparison:"GR Comparison",
+profile:"My Profile", logout:"Logout ↗",
+portal:"CITIZEN PORTAL", welcome:"Welcome,",
+welcomeText:"Explore government schemes and discover benefits suitable for your profile.",
+explore:"Explore Schemes", exploreText:"Discover government benefits",
+check:"Check Eligibility", checkText:"Review scheme requirements",
+assistance:"AI Assistance", assistanceText:"Understand GR information",
+yourDashboard:"Your Dashboard", description:"Choose a service to get started.",
+myProfile:"My Profile", profileText:"Enter or update your personal information.",
+openProfile:"Open Profile →",
+findSchemes:"Find Government Schemes", findText:"Explore government schemes and available benefits.",
+exploreSchemes:"Explore Schemes →",
+eligibilityChecker:"Eligibility Checker", eligibilityText:"Enter your details to review scheme eligibility.",
+checkEligibility:"Check Eligibility →",
+grReader:"AI GR Reader", grText:"Upload Government Resolution PDF documents.",
+readGR:"Read GR →",
+grComparison:"GR Comparison", comparisonText:"Compare old and new Government Resolution documents.",
+compareGR:"Compare GR →",
+gapAnalyzer:"Gap Analyzer", gapText:"Identify missing eligibility information and requirements.",
+analyzeGaps:"Analyze Gaps →",
+footerText:"Find the Right Scheme, Get the Right Benefits."
+},
+
+mr: {
+dashboard:"डॅशबोर्ड", schemes:"योजना", eligibility:"पात्रता",
+reader:"GR रीडर", comparison:"GR तुलना",
+profile:"माझी प्रोफाइल", logout:"लॉगआउट ↗",
+portal:"नागरिक पोर्टल", welcome:"स्वागत आहे,",
+welcomeText:"सरकारी योजना शोधा आणि तुमच्या प्रोफाइलनुसार उपलब्ध लाभ जाणून घ्या.",
+explore:"योजना शोधा", exploreText:"सरकारी योजनांचे लाभ जाणून घ्या",
+check:"पात्रता तपासा", checkText:"योजनेच्या अटी तपासा",
+assistance:"AI सहाय्य", assistanceText:"शासन निर्णयांची माहिती समजून घ्या",
+yourDashboard:"तुमचा डॅशबोर्ड", description:"सुरू करण्यासाठी सेवा निवडा.",
+myProfile:"माझी प्रोफाइल", profileText:"तुमची वैयक्तिक माहिती भरा किंवा अपडेट करा.",
+openProfile:"प्रोफाइल उघडा →",
+findSchemes:"सरकारी योजना शोधा", findText:"सरकारी योजना आणि उपलब्ध लाभांची माहिती मिळवा.",
+exploreSchemes:"योजना पहा →",
+eligibilityChecker:"पात्रता तपासणी", eligibilityText:"योजनेची पात्रता तपासण्यासाठी तुमची माहिती भरा.",
+checkEligibility:"पात्रता तपासा →",
+grReader:"AI GR रीडर", grText:"शासन निर्णयाची PDF अपलोड करा.",
+readGR:"GR वाचा →",
+grComparison:"GR तुलना", comparisonText:"जुन्या आणि नवीन शासन निर्णयांची तुलना करा.",
+compareGR:"GR तुलना करा →",
+gapAnalyzer:"पात्रता विश्लेषक", gapText:"पात्रतेतील उणीवा आणि आवश्यक माहिती शोधा.",
+analyzeGaps:"विश्लेषण करा →",
+footerText:"योग्य योजना शोधा, योग्य लाभ मिळवा."
+},
+
+hi: {
+dashboard:"डैशबोर्ड", schemes:"योजनाएं", eligibility:"पात्रता",
+reader:"GR रीडर", comparison:"GR तुलना",
+profile:"मेरी प्रोफाइल", logout:"लॉगआउट ↗",
+portal:"नागरिक पोर्टल", welcome:"स्वागत है,",
+welcomeText:"सरकारी योजनाएं खोजें और अपनी प्रोफाइल के अनुसार लाभ जानें।",
+explore:"योजनाएं खोजें", exploreText:"सरकारी लाभों की जानकारी प्राप्त करें",
+check:"पात्रता जांचें", checkText:"योजना की आवश्यकताओं की जांच करें",
+assistance:"AI सहायता", assistanceText:"सरकारी निर्णयों की जानकारी समझें",
+yourDashboard:"आपका डैशबोर्ड", description:"शुरू करने के लिए एक सेवा चुनें।",
+myProfile:"मेरी प्रोफाइल", profileText:"अपनी व्यक्तिगत जानकारी दर्ज या अपडेट करें।",
+openProfile:"प्रोफाइल खोलें →",
+findSchemes:"सरकारी योजनाएं खोजें", findText:"सरकारी योजनाओं और उपलब्ध लाभों को देखें।",
+exploreSchemes:"योजनाएं देखें →",
+eligibilityChecker:"पात्रता जांच", eligibilityText:"योजना की पात्रता जांचने के लिए अपनी जानकारी भरें।",
+checkEligibility:"पात्रता जांचें →",
+grReader:"AI GR रीडर", grText:"सरकारी निर्णय की PDF अपलोड करें।",
+readGR:"GR पढ़ें →",
+grComparison:"GR तुलना", comparisonText:"पुराने और नए सरकारी निर्णयों की तुलना करें।",
+compareGR:"GR तुलना करें →",
+gapAnalyzer:"पात्रता विश्लेषक", gapText:"पात्रता की कमियों और आवश्यक जानकारी की पहचान करें।",
+analyzeGaps:"विश्लेषण करें →",
+footerText:"सही योजना खोजें, सही लाभ प्राप्त करें।"
+}
+
+};
+
+// Change Language
+function changeLanguage() {
+
+    const selectedLanguage = document.getElementById("languageSelect").value;
+    const selectedTexts = translations[selectedLanguage];
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+
+        if (selectedTexts[key]) {
+            element.textContent = selectedTexts[key];
+        }
+    });
+
+    localStorage.setItem("schemeMitraLanguage", selectedLanguage);
+}
+
+// Load Saved Language
+const savedLanguage = localStorage.getItem("schemeMitraLanguage") || "en";
+
+document.getElementById("languageSelect").value = savedLanguage;
+changeLanguage();
+
+// Logout
+function logout() {
+    window.location.href = "/logout";
+}
+
+</script>
+
+</body>
+</html>

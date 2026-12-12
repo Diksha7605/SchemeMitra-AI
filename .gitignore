@@ -1,0 +1,9 @@
+
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+schememitra.db
+schememitra_updated.db
+instance/

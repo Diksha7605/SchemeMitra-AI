@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI GR Reader | SchemeMitra AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #26344a;
+}
+
+/* NAVBAR */
+.navbar {
+    background: white;
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #173b70;
+}
+
+.logo span {
+    color: #2878dc;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #526176;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover,
+nav a.active {
+    color: #2878dc;
+}
+
+.nav-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#languageSelect {
+    padding: 9px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    background: white;
+}
+
+.login-btn {
+    background: #2878dc;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #12366b, #2878dc);
+    padding: 45px 7%;
+    color: white;
+}
+
+.hero span {
+    color: #c8e0ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #e0edff;
+    line-height: 1.7;
+}
+
+/* MAIN */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto 50px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(25,50,90,0.07);
+}
+
+.card h2 {
+    color: #173b70;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card-description {
+    color: #758196;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* UPLOAD */
+.upload-area {
+    border: 2px dashed #a9c7eb;
+    background: #f6faff;
+    border-radius: 12px;
+    padding: 35px 18px;
+    text-align: center;
+    margin: 23px 0;
+    transition: 0.2s;
+}
+
+.upload-area.dragover {
+    background: #e8f2ff;
+    border-color: #2878dc;
+}
+
+.upload-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.upload-area h3 {
+    color: #244a78;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.upload-area p {
+    color: #8995a6;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.file-input {
+    display: none;
+}
+
+.choose-btn {
+    display: inline-block;
+    background: #eaf2ff;
+    color: #2166b8;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.file-details {
+    display: none;
+    background: #edf5ff;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 15px;
+    color: #365c88;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.file-error {
+    display: none;
+    background: #fff0f0;
+    color: #c53333;
+    padding: 12px;
+    border-radius: 7px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.primary-btn {
+    width: 100%;
+    border: none;
+    background: #2878dc;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #175db5;
+}
+
+.primary-btn:disabled {
+    background: #9db9dd;
+    cursor: not-allowed;
+}
+
+/* ANALYSIS */
+.analysis-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.analysis-item {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    background: #f6f9fe;
+    padding: 14px;
+    border-radius: 9px;
+}
+
+.analysis-icon {
+    width: 37px;
+    height: 37px;
+    background: #e4efff;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.analysis-item h4 {
+    color: #344c6c;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.analysis-item p {
+    color: #7a8799;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.result-box {
+    display: none;
+    background: #f0f8f2;
+    border: 1px solid #cce9d2;
+    padding: 17px;
+    border-radius: 9px;
+    margin-top: 20px;
+}
+
+.result-box h3 {
+    color: #237744;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.result-box p {
+    color: #526d5b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#resultText {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.demo-notice {
+    background: #fff8e8;
+    border-left: 4px solid #e8a52d;
+    padding: 14px;
+    border-radius: 7px;
+    margin-top: 20px;
+    color: #79551a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+    background: #102d55;
+    color: white;
+    text-align: center;
+    padding: 27px 15px;
+}
+
+footer p {
+    color: #c8d8ed;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .card {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">Scheme<span>Mitra AI</span></div>
+
+    <nav>
+        <a href="dashboard.html" data-i18n="dashboard">Dashboard</a>
+        <a href="schemes.html" data-i18n="schemes">Schemes</a>
+        <a href="eligibility.html" data-i18n="eligibility">Eligibility</a>
+        <a href="gr_reader.html" class="active" data-i18n="gr">GR Reader</a>
+        <a href="comparison.html" data-i18n="comparison">GR Comparison</a>
+        <a href="gap_analyzer.html" class="active">Gap Analyzer</a>
+
+    </nav>
+
+    <div class="nav-right">
+        <select id="languageSelect" onchange="setGRLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+            <option value="hi">हिंदी</option>
+        </select>
+
+        <a href="profile.html" class="login-btn" data-i18n="profile">
+            My Profile
+        </a>
+    </div>
+
+</header>
+
+<section class="hero">
+    <span data-i18n="heroLabel">ARTIFICIAL INTELLIGENCE</span>
+    <h1 data-i18n="heroTitle">AI-Based GR Reader</h1>
+    <p data-i18n="heroSubtitle">Upload a Government Resolution PDF to understand important scheme rules.</p>
+</section>
+
+<main class="container">
+
+    <div class="content-grid">
+
+        <!-- UPLOAD SECTION -->
+        <div class="card">
+
+            <h2 data-i18n="uploadTitle">📄 Upload Government Resolution</h2>
+
+            <p class="card-description" data-i18n="uploadDescription">
+                Select a GR PDF document from your computer for analysis.
+            </p>
+
+            <div class="upload-area" id="uploadArea">
+
+                <div class="upload-icon">📁</div>
+
+                <h3 data-i18n="dragTitle">Drag and drop your PDF here</h3>
+
+                <p data-i18n="uploadHint">or choose a file from your computer</p>
+
+                <label for="grFile" class="choose-btn" data-i18n="chooseFile">
+                    Browse PDF File
+                </label>
+
+                <input
+                    type="file"
+                    id="grFile"
+                    class="file-input"
+                    accept=".pdf,application/pdf"
+                >
+
+            </div>
+
+            <div class="file-details" id="fileDetails"></div>
+            <div class="file-error" id="fileError"></div>
+
+            <button class="primary-btn" id="analyzeGR" disabled data-i18n="analyzeButton">
+                Analyze GR Document →
+            </button>
+
+            <div class="demo-notice" data-i18n="uploadNotice">
+                Upload only PDF documents. Maximum file size: 10 MB.
+            </div>
+
+        </div>
+
+        <!-- INFORMATION SECTION -->
+        <div class="card">
+
+            <h2 data-i18n="analysisTitle">🔍 GR Information Analysis</h2>
+
+            <p class="card-description" data-i18n="analysisDescription">
+                Important information that the system aims to extract from the GR document.
+            </p>
+
+            <div class="analysis-list">
+
+                <div class="analysis-item">
+                    <div class="analysis-icon">📌</div>
+                    <div>
+                        <h4 data-i18n="schemeName">Scheme Name</h4>
+                        <p data-i18n="schemeDescription">Identify the government scheme mentioned in the document.</p>
+                    </div>
+                </div>
+
+                <div class="analysis-item">
+                    <div class="analysis-icon">🎯</div>
+                    <div>
+                        <h4 data-i18n="eligibility">Eligibility</h4>
+                        <p data-i18n="eligibilityDescription">Understand applicant eligibility requirements.</p>
+                    </div>
+                </div>
+
+                <div class="analysis-item">
+                    <div class="analysis-icon">💰</div>
+                    <div>
+                        <h4 data-i18n="income">Income Limit</h4>
+                        <p data-i18n="incomeDescription">Identify income limits and financial conditions.</p>
+                    </div>
+                </div>
+
+                <div class="analysis-item">
+                    <div class="analysis-icon">🎂</div>
+                    <div>
+                        <h4 data-i18n="age">Age Limit</h4>
+                        <p data-i18n="ageDescription">Identify minimum and maximum age conditions, if mentioned.</p>
+                    </div>
+                </div>
+
+                <div class="analysis-item">
+                    <div class="analysis-icon">📂</div>
+                    <div>
+                        <h4 data-i18n="documents">Required Documents</h4>
+                        <p data-i18n="documentsDescription">Identify documents required for the application.</p>
+                    </div>
+                </div>
+
+                <div class="analysis-item">
+                    <div class="analysis-icon">📜</div>
+                    <div>
+                        <h4 data-i18n="rules">Important Rules</h4>
+                        <p data-i18n="rulesDescription">Extract important government conditions and instructions.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+     <!-- AI RESULT -->
+<div class="card result-box" id="resultBox">
+    <h3>✓ AI Analysis Result</h3>
+
+    <h4>AI Summary</h4>
+    <p id="summaryText"></p>
+
+    <h4>Extracted PDF Text</h4>
+    <p id="resultText"></p>
+</div>
+</main>
+
+<footer>
+    <h3>SchemeMitra AI</h3>
+    <p data-i18n="footerText">Find the Right Scheme, Get the Right Benefits.</p>
+</footer>
+
+<script>
+let selectedGRFile = null;
+
+const fileInput = document.getElementById("grFile");
+const fileDetails = document.getElementById("fileDetails");
+const fileError = document.getElementById("fileError");
+const analyzeButton = document.getElementById("analyzeGR");
+const uploadArea = document.getElementById("uploadArea");
+
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
+const grTranslations = {
+    en: {
+        home:"Home", dashboard:"Dashboard", schemes:"Schemes",
+        eligibility:"Eligibility", gr:"GR Reader",
+        comparison:"GR Comparison", profile:"My Profile",
+        heroLabel:"ARTIFICIAL INTELLIGENCE",
+        heroTitle:"AI-Based GR Reader",
+        heroSubtitle:"Upload a Government Resolution PDF to understand important scheme rules.",
+        uploadTitle:"📄 Upload Government Resolution",
+        uploadDescription:"Select a GR PDF document from your computer for analysis.",
+        dragTitle:"Drag and drop your PDF here",
+        uploadHint:"or choose a file from your computer",
+        chooseFile:"Browse PDF File",
+        analyzeButton:"Analyze GR Document →",
+        uploadNotice:"Upload only PDF documents. Maximum file size: 10 MB.",
+        analysisTitle:"🔍 GR Information Analysis",
+        analysisDescription:"Important information that the system aims to extract from the GR document.",
+        schemeName:"Scheme Name",
+        schemeDescription:"Identify the government scheme mentioned in the document.",
+        eligibility:"Eligibility",
+        eligibilityDescription:"Understand applicant eligibility requirements.",
+        income:"Income Limit",
+        incomeDescription:"Identify income limits and financial conditions.",
+        age:"Age Limit",
+        ageDescription:"Identify minimum and maximum age conditions, if mentioned.",
+        documents:"Required Documents",
+        documentsDescription:"Identify documents required for the application.",
+        rules:"Important Rules",
+        rulesDescription:"Extract important government conditions and instructions.",
+        demoResultTitle:"✓ Demo Analysis Result",
+        footerText:"Find the Right Scheme, Get the Right Benefits.",
+        noFile:"Please select a PDF file first.",
+        invalidFile:"Please select a valid PDF document.",
+        tooLarge:"File size must be less than 10 MB.",
+        selected:"Selected PDF",
+        size:"File size",
+        analyzing:"Analyzing demo...",
+        result:"The PDF has been selected successfully. Actual GR text extraction and AI-based analysis will be available after backend integration. Your selected file has not been analyzed yet.",
+        error:"Please select a valid PDF document."
+    },
+
+    mr: {
+        home:"मुख्यपृष्ठ", dashboard:"डॅशबोर्ड",
+        schemes:"योजना", eligibility:"पात्रता",
+        gr:"GR रीडर", comparison:"GR तुलना",
+        profile:"माझी प्रोफाइल",
+        heroLabel:"कृत्रिम बुद्धिमत्ता",
+        heroTitle:"AI आधारित GR रीडर",
+        heroSubtitle:"महत्त्वाचे सरकारी नियम समजून घेण्यासाठी GR PDF अपलोड करा.",
+        uploadTitle:"📄 सरकारी GR अपलोड करा",
+        uploadDescription:"विश्लेषणासाठी तुमच्या संगणकातून GR PDF निवडा.",
+        dragTitle:"तुमची PDF येथे टाका",
+        uploadHint:"किंवा संगणकातून फाइल निवडा",
+        chooseFile:"PDF फाइल निवडा",
+        analyzeButton:"GR दस्तऐवज तपासा →",
+        uploadNotice:"फक्त PDF फाइल अपलोड करा. कमाल फाइल आकार: 10 MB.",
+        analysisTitle:"🔍 GR माहिती विश्लेषण",
+        analysisDescription:"GR मधून प्रणाली कोणती महत्त्वाची माहिती काढण्याचा प्रयत्न करेल.",
+        schemeName:"योजनेचे नाव",
+        schemeDescription:"दस्तऐवजात नमूद केलेली सरकारी योजना ओळखणे.",
+        eligibility:"पात्रता निकष",
+        eligibilityDescription:"अर्जदाराच्या पात्रतेच्या अटी समजून घेणे.",
+        income:"उत्पन्न मर्यादा",
+        incomeDescription:"उत्पन्न मर्यादा आणि आर्थिक अटी शोधणे.",
+        age:"वयोमर्यादा",
+        ageDescription:"नमूद असल्यास किमान आणि कमाल वय शोधणे.",
+        documents:"आवश्यक कागदपत्रे",
+        documentsDescription:"अर्जासाठी आवश्यक कागदपत्रे शोधणे.",
+        rules:"महत्त्वाचे नियम",
+        rulesDescription:"सरकारी अटी आणि सूचना शोधणे.",
+        demoResultTitle:"✓ डेमो विश्लेषण निकाल",
+        footerText:"योग्य योजना शोधा, योग्य लाभ मिळवा.",
+        noFile:"कृपया आधी PDF फाइल निवडा.",
+        invalidFile:"कृपया योग्य PDF फाइल निवडा.",
+        tooLarge:"फाइलचा आकार 10 MB पेक्षा कमी असावा.",
+        selected:"निवडलेली PDF",
+        size:"फाइलचा आकार",
+        analyzing:"डेमो विश्लेषण सुरू आहे...",
+        result:"PDF फाइल यशस्वीरित्या निवडली आहे. प्रत्यक्ष GR मजकूर वाचन आणि AI विश्लेषण बॅकएंड जोडल्यावर उपलब्ध होईल. तुमच्या फाइलचे अजून विश्लेषण झालेले नाही.",
+        error:"कृपया योग्य PDF फाइल निवडा."
+    },
+
+    hi: {
+        home:"होम", dashboard:"डैशबोर्ड",
+        schemes:"योजनाएं", eligibility:"पात्रता",
+        gr:"GR रीडर", comparison:"GR तुलना",
+        profile:"मेरी प्रोफाइल",
+        heroLabel:"कृत्रिम बुद्धिमत्ता",
+        heroTitle:"AI आधारित GR रीडर",
+        heroSubtitle:"महत्वपूर्ण सरकारी नियमों को समझने के लिए GR PDF अपलोड करें।",
+        uploadTitle:"📄 सरकारी GR अपलोड करें",
+        uploadDescription:"विश्लेषण के लिए अपने कंप्यूटर से GR PDF चुनें।",
+        dragTitle:"अपनी PDF यहां डालें",
+        uploadHint:"या कंप्यूटर से फाइल चुनें",
+        chooseFile:"PDF फाइल चुनें",
+        analyzeButton:"GR दस्तावेज का विश्लेषण करें →",
+        uploadNotice:"केवल PDF फाइल अपलोड करें। अधिकतम फाइल आकार: 10 MB.",
+        analysisTitle:"🔍 GR जानकारी विश्लेषण",
+        analysisDescription:"सिस्टम GR दस्तावेज से महत्वपूर्ण जानकारी निकालने का प्रयास करेगा।",
+        schemeName:"योजना का नाम",
+        schemeDescription:"दस्तावेज में बताई गई सरकारी योजना की पहचान करें।",
+        eligibility:"पात्रता मानदंड",
+        eligibilityDescription:"आवेदक की पात्रता की शर्तें समझें।",
+        income:"आय सीमा",
+        incomeDescription:"आय सीमा और आर्थिक शर्तें पहचानें।",
+        age:"आयु सीमा",
+        ageDescription:"यदि उल्लेख हो तो न्यूनतम और अधिकतम आयु पहचानें।",
+        documents:"आवश्यक दस्तावेज",
+        documentsDescription:"आवेदन के लिए जरूरी दस्तावेज पहचानें।",
+        rules:"महत्वपूर्ण नियम",
+        rulesDescription:"सरकारी शर्तें और निर्देश निकालें।",
+        demoResultTitle:"✓ डेमो विश्लेषण परिणाम",
+        footerText:"सही योजना खोजें, सही लाभ प्राप्त करें।",
+        noFile:"कृपया पहले PDF फाइल चुनें।",
+        invalidFile:"कृपया सही PDF फाइल चुनें।",
+        tooLarge:"फाइल का आकार 10 MB से कम होना चाहिए।",
+        selected:"चुनी गई PDF",
+        size:"फाइल का आकार",
+        analyzing:"डेमो विश्लेषण जारी है...",
+        result:"PDF फाइल सफलतापूर्वक चुनी गई है। वास्तविक GR टेक्स्ट निष्कर्षण और AI विश्लेषण बैकएंड जोड़ने के बाद उपलब्ध होगा। आपकी फाइल का अभी विश्लेषण नहीं हुआ है।",
+        error:"कृपया सही PDF फाइल चुनें।"
+    }
+};
+
+function currentLanguage() {
+    return document.getElementById("languageSelect").value || "en";
+}
+
+function setGRLanguage(language) {
+    const selected = grTranslations[language] || grTranslations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+        if (selected[key]) {
+            element.textContent = selected[key];
+        }
+    });
+
+    document.documentElement.lang = language;
+    localStorage.setItem("schemeMitraLanguage", language);
+
+    if (selectedGRFile) {
+        showFileDetails(selectedGRFile);
+    }
+}
+
+function showError(message) {
+    fileError.textContent = message;
+    fileError.style.display = "block";
+}
+
+function showFileDetails(file) {
+    const t = grTranslations[currentLanguage()];
+
+    fileDetails.innerHTML =
+        "<strong>📄 " + t.selected + ":</strong> " + escapeHTML(file.name) +
+        "<br><strong>" + t.size + ":</strong> " +
+        (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+    fileDetails.style.display = "block";
+}
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+    });
+}
+
+function handleFile(file) {
+    const t = grTranslations[currentLanguage()];
+
+    fileError.style.display = "none";
+    document.getElementById("resultBox").style.display = "none";
+
+    if (!file) return;
+
+    const isPDF = file.type === "application/pdf" ||
+                  file.name.toLowerCase().endsWith(".pdf");
+
+    if (!isPDF) {
+        selectedGRFile = null;
+        fileDetails.style.display = "none";
+        analyzeButton.disabled = true;
+        fileInput.value = "";
+        showError(t.invalidFile);
+        return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+        selectedGRFile = null;
+        fileDetails.style.display = "none";
+        analyzeButton.disabled = true;
+        fileInput.value = "";
+        showError(t.tooLarge);
+        return;
+    }
+
+    selectedGRFile = file;
+    analyzeButton.disabled = false;
+    showFileDetails(file);
+}
+
+fileInput.addEventListener("change", function() {
+    handleFile(this.files[0]);
+});
+
+uploadArea.addEventListener("dragover", function(event) {
+    event.preventDefault();
+    uploadArea.classList.add("dragover");
+});
+
+uploadArea.addEventListener("dragleave", function() {
+    uploadArea.classList.remove("dragover");
+});
+
+uploadArea.addEventListener("drop", function(event) {
+    event.preventDefault();
+    uploadArea.classList.remove("dragover");
+
+    const file = event.dataTransfer.files[0];
+    handleFile(file);
+});
+
+
+analyzeButton.addEventListener("click", async function() {
+
+    const t = grTranslations[currentLanguage()];
+
+    if (!selectedGRFile) {
+        showError(t.noFile);
+        return;
+    }
+
+    analyzeButton.disabled = true;
+    analyzeButton.textContent = "Analyzing PDF...";
+
+    const formData = new FormData();
+    formData.append("gr_file", selectedGRFile);
+
+    try {
+        const response = await fetch("/analyze_gr", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            showError(data.error || "Unable to analyze PDF.");
+            return;
+        }
+
+        document.getElementById("resultBox").style.display = "block";
+        document.getElementById("summaryText").textContent = data.summary;
+
+        document.getElementById("resultText").textContent =
+          "File: " + data.filename + "\n\n" + data.text;
+
+        document.getElementById("resultBox").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    } catch (error) {
+        showError("Something went wrong. Please try again.");
+    } finally {
+        analyzeButton.disabled = !selectedGRFile;
+        analyzeButton.textContent = t.analyzeButton;
+    }
+});
+</script>
+
+</body>
+</html>

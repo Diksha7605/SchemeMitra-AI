@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eligibility Results | SchemeMitra AI</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #26344a;
+        }
+        header {
+            background: #173b70;
+            color: white;
+            padding: 22px 5%;
+        }
+        main {
+            max-width: 1050px;
+            width: 90%;
+            margin: 30px auto;
+        }
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #0000000c;
+        }
+        .details, .scheme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .detail {
+            background: #f3f7fd;
+            padding: 14px;
+            border-radius: 8px;
+        }
+        .detail small {
+            display: block;
+            color: #718096;
+            margin-bottom: 6px;
+        }
+        .scheme {
+            border: 1px solid #e1e8f1;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #fff0c9;
+            color: #805b19;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .reason {
+            margin: 8px 0;
+            color: #526176;
+        }
+        .official-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #2166b8;
+        }
+        .notice {
+            background: #edf5ff;
+            border-left: 4px solid #2878dc;
+            padding: 15px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            margin: 8px 8px 0 0;
+            border: none;
+            border-radius: 7px;
+            background: #2878dc;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .secondary {
+            background: #eaf2ff;
+            color: #2166b8;
+        }
+        @media print {
+            .actions { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>SchemeMitra AI</h2>
+    <h1>Your Eligibility Results</h1>
+    <p>Government Scheme Eligibility Report</p>
+</header>
+
+<main>
+
+    <div class="card">
+        <h2>Your Submitted Details</h2>
+
+        <div class="details">
+            <div class="detail">
+                <small>Age</small>
+                <strong>{{ user_data.age }}</strong>
+            </div>
+            <div class="detail">
+                <small>Annual Family Income</small>
+                <strong>₹{{ user_data.income }}</strong>
+            </div>
+            <div class="detail">
+                <small>Education</small>
+                <strong>{{ user_data.education|title }}</strong>
+            </div>
+            <div class="detail">
+                <small>Occupation</small>
+                <strong>{{ user_data.occupation|title }}</strong>
+            </div>
+            <div class="detail">
+                <small>Category</small>
+                <strong>{{ user_data.category|title }}</strong>
+            </div>
+            <div class="detail">
+                <small>State</small>
+                <strong>{{ user_data.state|title }}</strong>
+            </div>
+            <div class="detail">
+                <small>Gender</small>
+                <strong>{{ user_data.gender|title }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Scheme Analysis</h2>
+        <p>Results based on the information available in our database.</p>
+
+        {% for scheme in results %}
+        <div class="scheme">
+
+            <h3>{{ scheme.name }}</h3>
+
+            <p><strong>Category:</strong> {{ scheme.category|title }}</p>
+
+            <p>{{ scheme.description }}</p>
+
+            <p class="status">{{ scheme.status }}</p>
+
+            <h4>Eligibility Analysis</h4>
+
+            {% for reason in scheme.reasons %}
+                <p class="reason">• {{ reason }}</p>
+            {% endfor %}
+
+            {% if scheme.official_url %}
+                <a class="official-link"
+                   href="{{ scheme.official_url }}"
+                   target="_blank" rel="noopener noreferrer">
+                    Visit Official Website →
+                </a>
+            {% endif %}
+
+        </div>
+        {% else %}
+            <p>No schemes are currently available.</p>
+        {% endfor %}
+
+        <div class="notice">
+            <strong>Important:</strong>
+            This is a preliminary category-based analysis.
+            It does not confirm official eligibility.
+            Please verify the exact scheme rules and required documents
+            on the official government website.
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="{{ url_for('eligibility') }}" class="btn">
+            Check Again
+        </a>
+
+        <a href="{{ url_for('schemes') }}" class="btn secondary">
+            Explore Schemes
+        </a>
+
+        <button onclick="window.print()" class="btn secondary">
+            Print / Save PDF
+        </button>
+    </div>
+
+</main>
+
+</body>
+</html>
