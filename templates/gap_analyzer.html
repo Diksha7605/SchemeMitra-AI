@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eligibility Gap Analyzer | SchemeMitra AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #243247;
+}
+
+.navbar {
+    background: white;
+    padding: 17px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #173d79;
+}
+
+.logo span {
+    color: #2386db;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #45546b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover,
+nav a.active {
+    color: #1976d2;
+}
+
+.login-btn {
+    text-decoration: none;
+    background: #1976d2;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading span {
+    color: #1976d2;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.heading h1 {
+    color: #173d79;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.heading p {
+    color: #718096;
+    line-height: 1.7;
+}
+
+.info-banner {
+    background: #eaf3ff;
+    border-left: 4px solid #1976d2;
+    padding: 17px 20px;
+    border-radius: 8px;
+    color: #31577f;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.form-card {
+    background: white;
+    border: 1px solid #e3eaf4;
+    border-radius: 13px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(24,60,110,.04);
+}
+
+.form-card h2 {
+    color: #173d79;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.form-description {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #34445b;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d6e0ec;
+    border-radius: 7px;
+    background: white;
+    color: #34445b;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25,118,210,.08);
+}
+
+.primary-btn {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 13px 26px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: #1259a5;
+    transform: translateY(-2px);
+}
+
+.result-section {
+    display: none;
+    background: white;
+    border: 1px solid #e3eaf4;
+    border-radius: 13px;
+    padding: 30px;
+    margin-top: 25px;
+}
+
+.result-section h2 {
+    color: #173d79;
+    margin-bottom: 10px;
+}
+
+.result-description {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.result-card {
+    background: #f5f8fd;
+    border-left: 4px solid #1976d2;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.result-card h3 {
+    color: #244a7c;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.result-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.demo-note {
+    background: #fff8e8;
+    border-left: 4px solid #e6a23c;
+    padding: 16px;
+    border-radius: 7px;
+    color: #815b18;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.action-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.action-links a {
+    text-decoration: none;
+    padding: 11px 17px;
+    background: #1976d2;
+    color: white;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.action-links a.secondary {
+    background: #eaf3ff;
+    color: #1976d2;
+}
+
+footer {
+    background: #173d79;
+    color: white;
+    text-align: center;
+    padding: 27px 15px;
+    margin-top: 65px;
+}
+
+footer h3 {
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #d3e1f4;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    .navbar {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .form-card,
+    .result-section {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Scheme<span>Mitra AI</span></div>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="schemes.html">Schemes</a>
+        <a href="eligibility.html">Eligibility</a>
+        <a href="gr_reader.html">GR Reader</a>
+        <a href="comparison.html">GR Comparison</a>
+        <a href="gap_analyzer.html" class="active">Gap Analyzer</a>
+    </nav>
+
+    <a href="profile.html" class="login-btn">My Profile</a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <span>AI-BASED ELIGIBILITY ANALYSIS</span>
+        <h1>Eligibility Gap Analyzer</h1>
+        <p>
+            Identify missing eligibility requirements and understand
+            what improvements or documents may be needed for a government scheme.
+        </p>
+    </div>
+
+    <div class="info-banner">
+        <strong>How does it work?</strong>
+        Enter your personal details and select a government scheme.
+        SchemeMitra AI will demonstrate how eligibility gaps can be identified.
+    </div>
+
+    <section class="form-card">
+
+        <h2>Enter Your Details</h2>
+
+        <p class="form-description">
+            Provide your information to prepare an eligibility gap analysis.
+        </p>
+
+        <form id="gapForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="gapName">Full Name</label>
+                    <input type="text" id="gapName"
+                    placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gapScheme">Select Government Scheme</label>
+                    <select id="gapScheme" required>
+    <option value="">Select Scheme</option>
+
+    {% for scheme in schemes %}
+        <option value="{{ scheme['name'] }}">
+            {{ scheme['name'] }}
+        </option>
+    {% endfor %}
+
+</select>
+</div>
+
+
+                <div class="form-group">
+                    <label for="gapAge">Age</label>
+                    <input type="number" id="gapAge"
+                    placeholder="Enter your age" min="1" max="120" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gapIncome">Annual Family Income (₹)</label>
+                    <input type="number" id="gapIncome"
+                    placeholder="Enter annual income" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gapEducation">Education</label>
+                    <select id="gapEducation" required>
+                        <option value="">Select Education</option>
+                        <option>Below 10th</option>
+                        <option>10th Pass</option>
+                        <option>12th Pass</option>
+                        <option>Diploma</option>
+                        <option>Undergraduate</option>
+                        <option>Postgraduate</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gapOccupation">Occupation</label>
+                    <select id="gapOccupation" required>
+                        <option value="">Select Occupation</option>
+                        <option>Student</option>
+                        <option>Farmer</option>
+                        <option>Self Employed</option>
+                        <option>Private Employee</option>
+                        <option>Government Employee</option>
+                        <option>Unemployed</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gapCategory">Category</label>
+                    <select id="gapCategory" required>
+                        <option value="">Select Category</option>
+                        <option>General</option>
+                        <option>OBC</option>
+                        <option>SC</option>
+                        <option>ST</option>
+                        <option>SEBC</option>
+                        <option>EWS</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gapState">State</label>
+                    <select id="gapState" required>
+                        <option value="">Select State</option>
+                        <option>Maharashtra</option>
+                        <option>Karnataka</option>
+                        <option>Gujarat</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Analyze Eligibility Gaps →
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="result-section" id="gapResult">
+
+        <h2>📊 Eligibility Gap Analysis Report</h2>
+
+        <p class="result-description" id="resultIntro">
+            Your information has been submitted successfully.
+        </p>
+
+        <div class="result-card">
+            <h3>👤 Applicant Information</h3>
+            <p id="applicantInfo"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>📋 Profile Information</h3>
+            <p id="profileInfo"></p>
+        </div>
+
+        <div class="result-card">
+    <h3>🔍 AI Eligibility Gap Analysis</h3>
+    <div id="gapAnalysisResult"
+         style="white-space: pre-wrap; line-height: 1.7;">
+    </div>
+</div>
+        <div class="result-card">
+            <h3>📑 Document Verification</h3>
+            <p>
+                Required certificates, identity proof, income certificate
+                and other supporting documents can be checked after
+                backend integration.
+            </p>
+        </div>
+
+        <div class="action-links">
+            <a href="eligibility.html">Check Eligibility</a>
+            <a href="schemes.html" class="secondary">Explore Schemes</a>
+            <a href="comparison.html" class="secondary">GR Comparison</a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <h3>SchemeMitra AI</h3>
+    <p>Find the Right Scheme, Get the Right Benefits.</p>
+</footer>
+
+<script>
+const gapForm = document.getElementById("gapForm");
+
+gapForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("gapName").value.trim();
+    const scheme = document.getElementById("gapScheme").value;
+    const age = Number(document.getElementById("gapAge").value);
+    const income = Number(document.getElementById("gapIncome").value);
+    const education = document.getElementById("gapEducation").value;
+    const occupation = document.getElementById("gapOccupation").value;
+    const category = document.getElementById("gapCategory").value;
+    const state = document.getElementById("gapState").value;
+
+    if (!name || !scheme || !education || !occupation || !category || !state) {
+        alert("Please fill in all required fields.");
+        return;
+    }
+
+    if (!Number.isInteger(age) || age < 1 || age > 120) {
+        alert("Please enter a valid age between 1 and 120.");
+        return;
+    }
+
+    if (!Number.isFinite(income) || income < 0) {
+        alert("Please enter a valid annual income.");
+        return;
+    }
+
+    const applicantData = {
+        name,
+        scheme,
+        age,
+        income,
+        education,
+        occupation,
+        category,
+        state
+    };
+
+    const result = document.getElementById("gapResult");
+    const analysisBox = document.getElementById("gapAnalysisResult");
+    const submitButton = gapForm.querySelector("button[type='submit']");
+
+    result.style.display = "block";
+
+    document.getElementById("resultIntro").textContent =
+        "Your information has been submitted. AI is analyzing your profile.";
+
+    document.getElementById("applicantInfo").textContent =
+        "Name: " + name + " | Selected Scheme: " + scheme;
+
+    document.getElementById("profileInfo").textContent =
+        "Age: " + age +
+        " | Annual Income: ₹" + income.toLocaleString("en-IN") +
+        " | Education: " + education +
+        " | Occupation: " + occupation +
+        " | Category: " + category +
+        " | State: " + state;
+
+    analysisBox.textContent = "⏳ Please wait... Gemini AI is analyzing your eligibility gaps.";
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Analyzing...";
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    try {
+        const response = await fetch("/analyze_gap", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(applicantData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to analyze eligibility.");
+        }
+
+        analysisBox.textContent = data.analysis;
+
+        document.getElementById("resultIntro").textContent =
+            "AI analysis completed for " + name + ".";
+
+    } catch (error) {
+        analysisBox.textContent = "❌ " + error.message;
+
+        document.getElementById("resultIntro").textContent =
+            "Analysis could not be completed.";
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Analyze Eligibility Gaps →";
+    }
+});
+</script>
+
+</body>
+</html>
+
